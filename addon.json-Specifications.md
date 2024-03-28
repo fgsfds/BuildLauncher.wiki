@@ -87,11 +87,10 @@ Name of the author and/or possible contributors, which will be displayed in the 
 
 If the string length exceeds the screen boundaries, the text will wrap. Therefore, you can specify as many authors as needed.
 
-Example Usage:
+Example Usage: `"author": "Bob Bobbington and the musketeers"`
 
-"author": "Bob Bobbington and the musketeers"
-[#](https://lerppu.net/db64/description---Addon-Description)description - Addon Description
-Optional token.
+### `description` - Addon Description
+**Optional**
 
 Expects either a single string, or an object that contains the path to a description file. This defines the addon description shown to the user, which can include a brief of your addon, story, further credits, links and other bits. You can format the string using newline characters ("\n"), as well as color palette sequences (e.g. "^12" for palette 12).
 
@@ -99,20 +98,20 @@ If a filepath is specified, then this path should be relative to a subfolder con
 
 Example usage:
 
+```
 "description": "^2Example addon continues!\n\n^0Aliens are at it again and have created an example addon to cause further mayhem!\n\nStory and conception by Bob Bobbington and maps by The musketeers! (Dank Dave & Steve Jobs)"
-Or, if referring to a separate file for better formatting:
+```
+Or, if referring to a separate file for better formatting: `"description": { "path": "path/to/desc.txt" }`
 
-"description": { "path": "path/to/desc.txt" }
-[#](https://lerppu.net/db64/preview---Preview-Image)preview - Preview Image
-Optional token.
+### `preview` - Preview Image
+**Optional**
 
 Expects a string as value, which represents the relative path to an image file contained within the package. If the image is successfully imported, will display a preview while the addon is under the cursor in the menu. Accepts .PNG, .JPG, .GIF, .BMP and .PCX files.
 
 Animations are not supported, and the dimensions of the image are restricted to 320x200px.
 
-Example usage:
+Example usage: `"preview": "path/to/preview.png"`
 
-"preview": "path/to/preview.png"
 [#](https://lerppu.net/db64/GRP---Additional-GRP/ZIP-packages)GRP - Additional GRP/ZIP packages
 Optional token.
 
