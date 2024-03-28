@@ -33,8 +33,8 @@ Example Usage:
 Other examples:
 `{ "1.0",  "2.0.0.0",  "3.4-alpha", "0.1.20" }`
 
-[#](https://lerppu.net/db64/game---Game-Dependency)game - Game Dependency
-Optional token.
+### `game` - Game Dependency
+**Optional**
 
 Takes either a string, or an array of strings as value. Specifies the type of game for which this addon can be used. For instance, if the specified gametype is "duke3d", the addon will not appear in the menu if Ion Fury is currently running.
 
@@ -42,35 +42,45 @@ If multiple strings are specified, the addon will show up for all of the specifi
 
 Recognized values are:
 
-{ "any", "duke3d", "nam", "ww2gi", "fury" }
-Example usage:
+```
+any
+duke3d
+nam
+ww2gi
+fury
+blood
+wang
+exhumed
+redneck
+redneckra
+witchaven
+witchaven2
+tekwar
+paladins
+```
 
-"game": ["nam", "ww2gi"],
-[#](https://lerppu.net/db64/gamecrc---Extended-Game-Dependency)gamecrc - Extended Game Dependency
-Optional token.
+Example usage: `"game": ["nam", "ww2gi"],`
+
+### `gamecrc` - Extended Game Dependency
+**Optional**
 
 Takes either a hex string, an integer, or an array of hex strings or integers as value. Each value is the CRC32 checksum of the GRP that must be found in the dependency chain of the currently selected game package. Like the "game" token, this token restricts which game types the addon will show up for. If at least one CRC matches for at least one GRP in the dependency chain, the addon will appear in the menu.
 
 This value can be used to achieve more fine-grained exclusion where the "game" token does not suffice. This is useful if the game dependency should be based on a custom grpinfo file, or if a specific version of a game is targetted, such as "World Tour" for Duke3D.
 
-Example usage:
+Example usage: `"gamecrc": "0x982AFE4A",`
+Or alternatively, as a signed integer: `"gamecrc": -1742012854,`
+It can also be an array of hex string or integer CRCs. If any is fulfilled, the addon will be shown: `"gamecrc": [ "0xdeadbeef", -1742012854 ],`
 
-"gamecrc": "0x982AFE4A",
-Or alternatively, as a signed integer:
 
-"gamecrc": -1742012854,
-It can also be an array of hex string or integer CRCs. If any is fulfilled, the addon will be shown:
+### `title` - Addon Title
+**Optional**
 
-"gamecrc": [ "0xdeadbeef", -1742012854 ],
-[#](https://lerppu.net/db64/title---Addon-Title)title - Addon Title
-Optional token, expects a string as value.
+Expects a string as value. This is the name of the addon as displayed in the menu, and is used purely as visual information for the user. If omitted, the game will instead display the package or subfolder name. If the title exceeds the boundaries of the screen, it will be truncated.
 
-This is the name of the addon as displayed in the menu, and is used purely as visual information for the user. If omitted, the game will instead display the package or subfolder name. If the title exceeds the boundaries of the screen, it will be truncated.
+Example Usage: `"title": "Duke Nukem 4D"`
 
-Example Usage:
-
-"title": "Duke Nukem 4D"
-[#](https://lerppu.net/db64/author---Addon-Author)author - Addon Author
+### `author` - Addon Author
 Optional token, expects a string.
 
 Name of the author and/or possible contributors, which will be displayed in the info box on the menu. If omitted, will not display any authors.
