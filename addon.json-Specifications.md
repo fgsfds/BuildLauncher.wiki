@@ -98,9 +98,7 @@ If a filepath is specified, then this path should be relative to a subfolder con
 
 Example usage:
 
-```
-"description": "^2Example addon continues!\n\n^0Aliens are at it again and have created an example addon to cause further mayhem!\n\nStory and conception by Bob Bobbington and maps by The musketeers! (Dank Dave & Steve Jobs)"
-```
+`"description": "^2Example addon continues!\n\n^0Aliens are at it again and have created an example addon to cause further mayhem!\n\nStory and conception by Bob Bobbington and maps by The musketeers! (Dank Dave & Steve Jobs)"`
 Or, if referring to a separate file for better formatting: `"description": { "path": "path/to/desc.txt" }`
 
 ### `preview` - Preview Image
@@ -135,7 +133,7 @@ Note that there is limited support for overriding existing CON definitions at th
 
 Example usage: `"CON": { "type": "main", "path": "path/to/game.con"}`
 
-or as a module: `"CON": [ { "type": "module", "path": "path/to/moduleA.con"}, { "type": "module", "path": "path/to/moduleB.con"}`
+or as a module: `"CON": [ { "type": "module", "path": "path/to/moduleA.con"}, { "type": "module", "path": "path/to/moduleB.con"}``
 
 ### `DEF` - DEF Script Path
 *Optional*
@@ -150,18 +148,17 @@ Also supports two types of scripts:
 
 Example usage: `"DEF": { "type": "main", "path": "path/to/duke3d.def"}`
 
-or as a module: `"DEF": [ { "type": "module", "path": "path/to/moduleA.def"}, { "type": "module", "path": "path/to/moduleB.def"} ]
+or as a module: `"DEF": [ { "type": "module", "path": "path/to/moduleA.def"}, { "type": "module", "path": "path/to/moduleB.def"} ]`
 
 ### `RTS` - RTS File Path
 **Optional**
 
 Expects a single string, which describes the relative path of the RTS wad file to load. RTS files contain the sounds used for the "Remote Ridicule" taunts, and are structured like WAD files from Doom.
 
-Example usage:
+Example usage: `"RTS": "path/to/game.rts"`
 
-"RTS": "path/to/game.rts"
-[#](https://lerppu.net/db64/dependencies---Addon-Dependencies)dependencies - Addon Dependencies
-Optional token.
+### `dependencies` - Addon Dependencies
+**Optional**
 
 Expects either a single object, or an array of objects as value. Each object contains at least the identity ("id") of the required addon, and optionally also a version dependency.
 
@@ -171,23 +168,25 @@ Version dependencies accept the following strings as prefix ">=", "<=", "==", ">
 
 Note that version strings are compared per segment, until a difference in value is detected. Characters after the dash are compared using lexical order.
 
-Example Usage:
+Example Usage: `"dependencies": [ {"id": "dukevaca" }, {"id": "vacaplus", "version": ">=1.2.2" } ]`
 
-"dependencies":
-[
-  {"id": "dukevaca" },
-  {"id": "vacaplus", "version": ">=1.2.2" }
-]
-[#](https://lerppu.net/db64/incompatibles---Incompatible-Addons)incompatibles - Incompatible Addons
-Optional token.
+IDs of the official addons:
+
+- Duke Nukem: Life's a Beach ("id": "dukevaca")
+- Duke Nukem: Nuclear Winter ("id": "dukenw")
+- Duke it out in D.C. ("id": "dukedc")
+- DukeZone 2 ("id": "dukezone")
+- Duke: Penthouse Paradise ("id": "dukepentp")
+
+### `incompatibles` - Incompatible Addons
+**Optional**
 
 Expects either an object, or an array of objects. Uses the same format as dependencies, and prevents activating the selected addon with any of the ones listed within this token.
 
 In case your mod is known to break or otherwise is incompatible with some known addons, you may list said incompatible addons using this token, to prevent users from launching them together.
 
-Example Usage:
+Example Usage: `"incompatibles": {"id": "brutal-duke", "version": "<2.0" }`
 
-"incompatibles": {"id": "brutal-duke", "version": "<2.0" }
 [#](https://lerppu.net/db64/rendmodes---Compatible-Renderers)rendmodes - Compatible Renderers
 Optional token.
 
