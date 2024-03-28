@@ -96,9 +96,7 @@ Expects either a single string, or an object that contains the path to a descrip
 
 If a filepath is specified, then this path should be relative to a subfolder contained within the package. There is no length limitation imposed currently. If omitted, will not display a description.
 
-Example usage:
-
-`"description": "^2Example addon continues!\n\n^0Aliens are at it again and have created an example addon to cause further mayhem!\n\nStory and conception by Bob Bobbington and maps by The musketeers! (Dank Dave & Steve Jobs)"`
+Example usage: `"description": "^2Example addon continues!\n\n^0Aliens are at it again and have created an example addon to cause further mayhem!\n\nStory and conception by Bob Bobbington and maps by The musketeers! (Dank Dave & Steve Jobs)"`
 Or, if referring to a separate file for better formatting: `"description": { "path": "path/to/desc.txt" }`
 
 ### `preview` - Preview Image
@@ -133,7 +131,7 @@ Note that there is limited support for overriding existing CON definitions at th
 
 Example usage: `"CON": { "type": "main", "path": "path/to/game.con"}`
 
-or as a module: `"CON": [ { "type": "module", "path": "path/to/moduleA.con"}, { "type": "module", "path": "path/to/moduleB.con"}``
+or as a module: `"CON": [ { "type": "module", "path": "path/to/moduleA.con"}, { "type": "module", "path": "path/to/moduleB.con"}`
 
 ### `DEF` - DEF Script Path
 *Optional*
@@ -172,11 +170,14 @@ Example Usage: `"dependencies": [ {"id": "dukevaca" }, {"id": "vacaplus", "versi
 
 IDs of the official addons:
 
-- Duke Nukem: Life's a Beach ("id": "dukevaca")
-- Duke Nukem: Nuclear Winter ("id": "dukenw")
-- Duke it out in D.C. ("id": "dukedc")
-- DukeZone 2 ("id": "dukezone")
-- Duke: Penthouse Paradise ("id": "dukepentp")
+- **dukevaca** Duke Nukem: Life's a Beach
+- **dukenw** Duke Nukem: Nuclear Winter
+- **dukedc** Duke it out in D.C.
+- **dukezone** DukeZone 2
+- **bloodcp** Blood: Cryptic Passage
+- **wangwd** Shadow Warrior: Wanton Destruction
+- **wangtd** Shadow Warrior: Twin Dragon
+- **redneckr66** Redneck Rampage: Route 66
 
 ### `incompatibles` - Incompatible Addons
 **Optional**
@@ -187,8 +188,8 @@ In case your mod is known to break or otherwise is incompatible with some known 
 
 Example Usage: `"incompatibles": {"id": "brutal-duke", "version": "<2.0" }`
 
-[#](https://lerppu.net/db64/rendmodes---Compatible-Renderers)rendmodes - Compatible Renderers
-Optional token.
+### `rendmodes` - Compatible Renderers
+**Optional**
 
 Expects either a single string, or an array of strings. Each string represents one supported renderer. If omitted, all modes are implicitly assumed to be supported.
 
@@ -197,15 +198,18 @@ If your mod requires a certain renderer to be used, then you can specify them us
 If the user currently has an incompatible rendermode selected, the game will automatically switch to the lowest supported mode after reboot (e.g. if "Classic" is not supported, the game switches to the "Polymost" renderer if available).
 
 Supported values are:
-
-{ "classic", "polymost", "polymer", "opengl" }
+```
+classic
+polymost
+polymer
+opengl
+```
 OpenGL stands for either "polymost" or "polymer".
 
-Example Usage:
+Example Usage: `"rendmodes": [ "classic", "polymost" ]`
 
-"rendmodes": [ "classic", "polymost" ]
-[#](https://lerppu.net/db64/startmap---Map-File-to-Launch-after-Reboot)startmap - Map File to Launch after Reboot
-Optional token.
+### `startmap` - Map File to Launch after Reboot
+**Optional**
 
 Expects a single object, which either specifies the relative path to a map file as a string, or integers pointing to a specific map slot. Can load both usermaps as well as levels defined in a specific episode slot.
 
@@ -213,11 +217,6 @@ The "volume" token is the "episode" slot, while the "level" token is the level s
 
 Allows you to auto-start a map after the addon was activated and the game has rebooted. The player will be displayed the skill select menu before the level is started. The player is able to abort starting the level as well, which will return him back to the main menu.
 
-Example Usage:
+Example Usage: `"startmap": { "file": "path/to/file.map" },`
 
-Usermap:
-
-"startmap": { "file": "path/to/file.map" },
-Level Slot:
-
-"startmap": { "volume": 0, "level": 3 }
+or `"startmap": { "volume": 0, "level": 3 }`
