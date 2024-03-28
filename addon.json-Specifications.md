@@ -69,9 +69,10 @@ Takes either a hex string, an integer, or an array of hex strings or integers as
 This value can be used to achieve more fine-grained exclusion where the "game" token does not suffice. This is useful if the game dependency should be based on a custom grpinfo file, or if a specific version of a game is targetted, such as "World Tour" for Duke3D.
 
 Example usage: `"gamecrc": "0x982AFE4A",`
-Or alternatively, as a signed integer: `"gamecrc": -1742012854,`
-It can also be an array of hex string or integer CRCs. If any is fulfilled, the addon will be shown: `"gamecrc": [ "0xdeadbeef", -1742012854 ],`
 
+Or alternatively, as a signed integer: `"gamecrc": -1742012854,`
+
+It can also be an array of hex string or integer CRCs. If any is fulfilled, the addon will be shown: `"gamecrc": [ "0xdeadbeef", -1742012854 ],`
 
 ### `title` - Addon Title
 **Optional**
@@ -97,6 +98,7 @@ Expects either a single string, or an object that contains the path to a descrip
 If a filepath is specified, then this path should be relative to a subfolder contained within the package. There is no length limitation imposed currently. If omitted, will not display a description.
 
 Example usage: `"description": "^2Example addon continues!\n\n^0Aliens are at it again and have created an example addon to cause further mayhem!\n\nStory and conception by Bob Bobbington and maps by The musketeers! (Dank Dave & Steve Jobs)"`
+
 Or, if referring to a separate file for better formatting: `"description": { "path": "path/to/desc.txt" }`
 
 ### `preview` - Preview Image
@@ -131,7 +133,7 @@ Note that there is limited support for overriding existing CON definitions at th
 
 Example usage: `"CON": { "type": "main", "path": "path/to/game.con"}`
 
-or as a module: `"CON": [ { "type": "module", "path": "path/to/moduleA.con"}, { "type": "module", "path": "path/to/moduleB.con"}`
+or as a module: `"CON": [ { "type": "module", "path": "moduleA.con"}, { "type": "module", "path": "moduleB.con"} ]`
 
 ### `DEF` - DEF Script Path
 *Optional*
@@ -146,7 +148,7 @@ Also supports two types of scripts:
 
 Example usage: `"DEF": { "type": "main", "path": "path/to/duke3d.def"}`
 
-or as a module: `"DEF": [ { "type": "module", "path": "path/to/moduleA.def"}, { "type": "module", "path": "path/to/moduleB.def"} ]`
+or as a module: `"DEF": [ { "type": "module", "path": "moduleA.def"}, { "type": "module", "path": "moduleB.def"} ]`
 
 ### `RTS` - RTS File Path
 **Optional**
