@@ -112,59 +112,48 @@ Animations are not supported, and the dimensions of the image are restricted to 
 
 Example usage: `"preview": "path/to/preview.png"`
 
-[#](https://lerppu.net/db64/GRP---Additional-GRP/ZIP-packages)GRP - Additional GRP/ZIP packages
-Optional token.
+### `GRP` - Additional GRP/ZIP packages
+**Optional**
 
 Accepts either a string or an array of strings as value. Defines a list of relative paths to GRP or ZIP archives contained within the package. These will be loaded together with the remaining addon content once the addon is activated.
 
-Example usage:
+Example usage: `"GRP": "path/to/package.grp"`
 
-"GRP": "path/to/package.grp"
-or
+or `"GRP": [ "package1.grp", "package2.zip" ]`
 
-"GRP": [ "package1.grp", "package2.zip" ]
-[#](https://lerppu.net/db64/CON---CON-Script-Path)CON - CON Script Path
-Optional token.
+### `CON` - CON Script Path
+**Optional**
 
 Accepts either a single object, or an array of objects as value. Within each object you specify the path to the CON script, as well as the type of the script. Paths must be relative from the addon package base folder.
 
 There are currently two types of scripts:
 
-"main": The specified CON script will be loaded as a replacement for "GAME.CON". In other words, this script acts as a total replacement for the game's CON files. Specifying one such script automatically designates your addon as a Total Conversion.
-"module": The specified CON script will be appended to the existing scripts, and will be loaded together. This is useful, for instance, to load scripts that define new level, episode and music slots, or new actors, but which otherwise preserve the behavior of the base game.
+`"main"`: The specified CON script will be loaded as a replacement for "GAME.CON". In other words, this script acts as a total replacement for the game's CON files. Specifying one such script automatically designates your addon as a Total Conversion.
+
+`"module"`: The specified CON script will be appended to the existing scripts, and will be loaded together. This is useful, for instance, to load scripts that define new level, episode and music slots, or new actors, but which otherwise preserve the behavior of the base game.
 Note that there is limited support for overriding existing CON definitions at this time. It is however possible to override level, music and episode definitions, for instance. More may be introduced later on in development.
 
-Example usage:
+Example usage: `"CON": { "type": "main", "path": "path/to/game.con"}`
 
-"CON": { "type": "main", "path": "path/to/game.con"}
-or as a module:
+or as a module: `"CON": [ { "type": "module", "path": "path/to/moduleA.con"}, { "type": "module", "path": "path/to/moduleB.con"}`
 
-"CON":
-[
-  { "type": "module", "path": "path/to/moduleA.con"},
-  { "type": "module", "path": "path/to/moduleB.con"}
-]
-[#](https://lerppu.net/db64/DEF---DEF-Script-Path)DEF - DEF Script Path
-Optional token.
+### `DEF` - DEF Script Path
+*Optional*
 
 Accepts either a single object, or an array of objects as value. Used exactly like the "CON" script token, but instead loads DEF files. Paths must be relative from the addon package.
 
 Also supports two types of scripts:
 
-"main": The specified DEF script will be loaded as a replacement for "DUKE3D.DEF". In other words, this script acts as a total replacement for the game's main DEF file. Specifying one such script automatically designates your addon as a total conversion.
-"module": The specified DEF script will be appended to the existing scripts, and will be loaded together. Allows overriding of existing DEF commands as well.
-Example usage:
+`"main"`: The specified DEF script will be loaded as a replacement for "DUKE3D.DEF". In other words, this script acts as a total replacement for the game's main DEF file. Specifying one such script automatically designates your addon as a total conversion.
 
-"DEF": { "type": "main", "path": "path/to/duke3d.def"}
-or as a module:
+`"module"`: The specified DEF script will be appended to the existing scripts, and will be loaded together. Allows overriding of existing DEF commands as well.
 
-"DEF":
-[
-  { "type": "module", "path": "path/to/moduleA.def"},
-  { "type": "module", "path": "path/to/moduleB.def"}
-]
-[#](https://lerppu.net/db64/RTS---RTS-File-Path)RTS - RTS File Path
-Optional token.
+Example usage: `"DEF": { "type": "main", "path": "path/to/duke3d.def"}`
+
+or as a module: `"DEF": [ { "type": "module", "path": "path/to/moduleA.def"}, { "type": "module", "path": "path/to/moduleB.def"} ]
+
+### `RTS` - RTS File Path
+**Optional**
 
 Expects a single string, which describes the relative path of the RTS wad file to load. RTS files contain the sounds used for the "Remote Ridicule" taunts, and are structured like WAD files from Doom.
 
