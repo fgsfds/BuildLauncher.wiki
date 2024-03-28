@@ -16,7 +16,7 @@ To ensure that this value is as unique as possible, try to use a prefix that is 
 
 Example usage:
 
-`"id": "db64-exampleaddon",`
+`"id": "db64-exampleaddon"`
 
 ### `version` - Addon Version
 **Optional**
@@ -29,9 +29,9 @@ While this token is optional, it is still recommended to specify a version for e
 
 Example Usage:
 
-`"version": "3.14-RC2",`
+`"version": "3.14-RC2"`
 Other examples:
-`{ "1.0",  "2.0.0.0",  "3.4-alpha", "0.1.20" }`
+`{ "1.0", "2.0.0.0", "3.4-alpha", "0.1.20" }`
 
 ### `game` - Game Dependency
 **Optional**
@@ -59,7 +59,7 @@ tekwar
 paladins
 ```
 
-Example usage: `"game": ["nam", "ww2gi"],`
+Example usage: `"game": ["nam", "ww2gi"]`
 
 ### `gamecrc` - Extended Game Dependency
 **Optional**
@@ -68,9 +68,9 @@ Takes either a hex string, an integer, or an array of hex strings or integers as
 
 This value can be used to achieve more fine-grained exclusion where the "game" token does not suffice. This is useful if the game dependency should be based on a custom grpinfo file, or if a specific version of a game is targetted, such as "World Tour" for Duke3D.
 
-Example usage: `"gamecrc": "0x982AFE4A",`
+Example usage: `"gamecrc": "0x982AFE4A"`
 
-Or alternatively, as a signed integer: `"gamecrc": -1742012854,`
+Or alternatively, as a signed integer: `"gamecrc": -1742012854`
 
 It can also be an array of hex string or integer CRCs. If any is fulfilled, the addon will be shown: `"gamecrc": [ "0xdeadbeef", -1742012854 ],`
 
@@ -157,6 +157,11 @@ Expects a single string, which describes the relative path of the RTS wad file t
 
 Example usage: `"RTS": "path/to/game.rts"`
 
+
+### `INI` - INI File Path
+
+### `RFF` - RFF File Path
+
 ### `dependencies` - Addon Dependencies
 **Optional**
 
@@ -190,6 +195,8 @@ In case your mod is known to break or otherwise is incompatible with some known 
 
 Example Usage: `"incompatibles": {"id": "brutal-duke", "version": "<2.0" }`
 
+### `ports` - Supported Ports
+
 ### `rendmodes` - Compatible Renderers
 **Optional**
 
@@ -219,6 +226,6 @@ The "volume" token is the "episode" slot, while the "level" token is the level s
 
 Allows you to auto-start a map after the addon was activated and the game has rebooted. The player will be displayed the skill select menu before the level is started. The player is able to abort starting the level as well, which will return him back to the main menu.
 
-Example Usage: `"startmap": { "file": "path/to/file.map" },`
+Example Usage: `"startmap": { "file": "path/to/file.map" }`
 
 or `"startmap": { "volume": 0, "level": 3 }`
