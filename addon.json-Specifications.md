@@ -5,7 +5,9 @@ This page lists all available tokens for version 1.0 of the addon descriptor, as
 
 New tokens may be added in future versions based on requirements and user feedback.
 
-### `id` Addon Identity
+### `type` - Addon Type
+
+### `id` - Addon Identity
 **Mandatory**
 
 The id token is a creator-specified value that is supposed to uniquely identify the addon, such that other addons are able to refer to it through the dependencies and incompatibles tokens.
