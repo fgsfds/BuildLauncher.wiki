@@ -17,7 +17,9 @@ mod
 ```
 
 **TC** replaces main game files like the main CON for Duke 3D, INI for Blood etc. Only one TC can be loaded at the same time.
-**Map** includes single map as well as optional resources and, upon loading, starts the map specified in `startmap`. Only one TC can be loaded at the same time.
+
+**Map** includes single map as well as optional resources and, upon loading, starts the map specified in `startmap`. Only one map can be loaded at the same time.
+
 **Mod** includes additional resources and scripts that don't replace main files. Multiple mods can be enabled simultaneously.
 
 Example usage: `"type": "TC"`
