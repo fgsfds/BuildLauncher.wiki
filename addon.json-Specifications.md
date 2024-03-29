@@ -1,14 +1,29 @@
-# Addon Descriptor Specification v1.0
+
+# Addon Descriptor Specification v1.1
 Based on [https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0](https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0)
 
-This page lists all available tokens for version 1.0 of the addon descriptor, as well as their meaning.
+This page lists all available tokens for version 1.1 of the addon descriptor, as well as their meaning.
 
 New tokens may be added in future versions based on requirements and user feedback.
 
-### `type` - Addon Type
+## `type` - Addon Type
+**Mandatory**, *string*
 
-### `id` - Addon Identity
-**Mandatory**
+Type of the addon. Recognized values are: 
+```
+TC
+map
+mod
+```
+
+**TC** replaces main game files like the main CON for Duke 3D, INI for Blood etc. Only one TC can be loaded at the same time.
+**Map** includes single map as well as optional resources and, upon loading, starts the map specified in `startmap`. Only one TC can be loaded at the same time.
+**Mod** includes additional resources and scripts that don't replace main files. Multiple mods can be enabled simultaneously.
+
+Example usage: `"type": "TC"`
+
+## `id` - Addon Identity
+**Mandatory**, *string*
 
 The id token is a creator-specified value that is supposed to uniquely identify the addon, such that other addons are able to refer to it through the dependencies and incompatibles tokens.
 
@@ -16,12 +31,17 @@ The specified value must be a string. Only alphabetical and numerical characters
 
 To ensure that this value is as unique as possible, try to use a prefix that is unique to you as an author, separated by a dash, then followed by an abbreviation of the title of the addon.
 
-Example usage:
+Example usage: `"id": "db64-exampleaddon"`
 
-`"id": "db64-exampleaddon"`
+## `title` - Addon Title
+**Optional**, *string*
 
-### `version` - Addon Version
-**Optional**
+Expects a string as value. This is the name of the addon as displayed in the menu, and is used purely as visual information for the user. If omitted, the game will instead display the package or subfolder name. If the title exceeds the boundaries of the screen, it will be truncated.
+
+Example Usage: `"title": "Duke Nukem 4D"`
+
+## `version` - Addon Version
+**Optional**, *string*
 
 Takes a single string value which specifies the version of the addon. This value is used by dependencies to refer to a specific required version of an addon. If the string is omitted, the dependency will always match.
 
@@ -29,14 +49,11 @@ The version string must be a sequence of number segments separated by periods. T
 
 While this token is optional, it is still recommended to specify a version for each released addon package.
 
-Example Usage:
+Example Usage: `"version": "3.14-RC2"`
+Other examples: `{ "1.0", "2.0.0.0", "3.4-alpha", "0.1.20" }`
 
-`"version": "3.14-RC2"`
-Other examples:
-`{ "1.0", "2.0.0.0", "3.4-alpha", "0.1.20" }`
-
-### `game` - Game Dependency
-**Optional**
+## `game` - Game Dependency
+**Optional**, *string, string[]*
 
 Takes either a string, or an array of strings as value. Specifies the type of game for which this addon can be used. For instance, if the specified gametype is "duke3d", the addon will not appear in the menu if Ion Fury is currently running.
 
@@ -45,7 +62,6 @@ If multiple strings are specified, the addon will show up for all of the specifi
 Recognized values are:
 
 ```
-any
 duke3d
 nam
 ww2gi
@@ -63,8 +79,8 @@ paladins
 
 Example usage: `"game": ["nam", "ww2gi"]`
 
-### `gamecrc` - Extended Game Dependency
-**Optional**
+## `gamecrc` - Extended Game Dependency
+**Optional**, *string, int, object[]*
 
 Takes either a hex string, an integer, or an array of hex strings or integers as value. Each value is the CRC32 checksum of the GRP that must be found in the dependency chain of the currently selected game package. Like the "game" token, this token restricts which game types the addon will show up for. If at least one CRC matches for at least one GRP in the dependency chain, the addon will appear in the menu.
 
@@ -76,15 +92,8 @@ Or alternatively, as a signed integer: `"gamecrc": -1742012854`
 
 It can also be an array of hex string or integer CRCs. If any is fulfilled, the addon will be shown: `"gamecrc": [ "0xdeadbeef", -1742012854 ],`
 
-### `title` - Addon Title
-**Optional**
-
-Expects a string as value. This is the name of the addon as displayed in the menu, and is used purely as visual information for the user. If omitted, the game will instead display the package or subfolder name. If the title exceeds the boundaries of the screen, it will be truncated.
-
-Example Usage: `"title": "Duke Nukem 4D"`
-
-### `author` - Addon Author
-Optional token, expects a string.
+## `author` - Addon Author
+**Optional**, *string*
 
 Name of the author and/or possible contributors, which will be displayed in the info box on the menu. If omitted, will not display any authors.
 
@@ -92,8 +101,8 @@ If the string length exceeds the screen boundaries, the text will wrap. Therefor
 
 Example Usage: `"author": "Bob Bobbington and the musketeers"`
 
-### `description` - Addon Description
-**Optional**
+## `description` - Addon Description
+**Optional**, *string, object*
 
 Expects either a single string, or an object that contains the path to a description file. This defines the addon description shown to the user, which can include a brief of your addon, story, further credits, links and other bits. You can format the string using newline characters ("\n"), as well as color palette sequences (e.g. "^12" for palette 12).
 
@@ -103,8 +112,8 @@ Example usage: `"description": "^2Example addon continues!\n\n^0Aliens are at it
 
 Or, if referring to a separate file for better formatting: `"description": { "path": "path/to/desc.txt" }`
 
-### `preview` - Preview Image
-**Optional**
+## `preview` - Preview Image
+**Optional**, *string*
 
 Expects a string as value, which represents the relative path to an image file contained within the package. If the image is successfully imported, will display a preview while the addon is under the cursor in the menu. Accepts .PNG, .JPG, .GIF, .BMP and .PCX files.
 
@@ -112,8 +121,8 @@ Animations are not supported, and the dimensions of the image are restricted to 
 
 Example usage: `"preview": "path/to/preview.png"`
 
-### `GRP` - Additional GRP/ZIP packages
-**Optional**
+## `GRP` - Additional GRP/ZIP packages
+**Optional**, *string, string[]*
 
 Accepts either a string or an array of strings as value. Defines a list of relative paths to GRP or ZIP archives contained within the package. These will be loaded together with the remaining addon content once the addon is activated.
 
@@ -121,8 +130,8 @@ Example usage: `"GRP": "path/to/package.grp"`
 
 or `"GRP": [ "package1.grp", "package2.zip" ]`
 
-### `CON` - CON Script Path
-**Optional**
+## `CON` - CON Script Path
+**Optional**, *object, object[]*
 
 Accepts either a single object, or an array of objects as value. Within each object you specify the path to the CON script, as well as the type of the script. Paths must be relative from the addon package base folder.
 
@@ -137,8 +146,8 @@ Example usage: `"CON": { "type": "main", "path": "path/to/game.con"}`
 
 or as a module: `"CON": [ { "type": "module", "path": "moduleA.con"}, { "type": "module", "path": "moduleB.con"} ]`
 
-### `DEF` - DEF Script Path
-*Optional*
+## `DEF` - DEF Script Path
+**Optional**, *object, object[]*
 
 Accepts either a single object, or an array of objects as value. Used exactly like the "CON" script token, but instead loads DEF files. Paths must be relative from the addon package.
 
@@ -152,20 +161,19 @@ Example usage: `"DEF": { "type": "main", "path": "path/to/duke3d.def"}`
 
 or as a module: `"DEF": [ { "type": "module", "path": "moduleA.def"}, { "type": "module", "path": "moduleB.def"} ]`
 
-### `RTS` - RTS File Path
-**Optional**
+## `RTS` - RTS File Path
+**Optional**, *string*
 
 Expects a single string, which describes the relative path of the RTS wad file to load. RTS files contain the sounds used for the "Remote Ridicule" taunts, and are structured like WAD files from Doom.
 
 Example usage: `"RTS": "path/to/game.rts"`
 
+## `INI` - INI File Path
 
-### `INI` - INI File Path
+## `RFF` - RFF File Path
 
-### `RFF` - RFF File Path
-
-### `dependencies` - Addon Dependencies
-**Optional**
+## `dependencies` - Addon Dependencies
+**Optional**, *object, object[]*
 
 Expects either a single object, or an array of objects as value. Each object contains at least the identity ("id") of the required addon, and optionally also a version dependency.
 
@@ -188,8 +196,8 @@ IDs of the official addons:
 - **wangtd** Shadow Warrior: Twin Dragon
 - **redneckr66** Redneck Rampage: Route 66
 
-### `incompatibles` - Incompatible Addons
-**Optional**
+## `incompatibles` - Incompatible Addons
+**Optional**, *object, object[]*
 
 Expects either an object, or an array of objects. Uses the same format as dependencies, and prevents activating the selected addon with any of the ones listed within this token.
 
@@ -197,14 +205,35 @@ In case your mod is known to break or otherwise is incompatible with some known 
 
 Example Usage: `"incompatibles": {"id": "brutal-duke", "version": "<2.0" }`
 
-### `ports` - Supported Ports
+## `ports` - Supported Ports
+**Optional**, *string, string[]*
 
-### `rendmodes` - Compatible Renderers
-**Optional**
+Expects either a single string, or an array of strings. Each string represents one supported port. If omitted, all ports are implicitly assumed to be supported.
+
+If your addon only works with the certain ports, then you can specify them using this token. Addons will not show up in the unsupported ports.
+
+Accepted values are:
+
+```
+EDuke32
+VoidSW
+RedNukem
+NBlood
+PCExhumed
+Raze
+BuildGDX
+NotBlood
+Fury
+```
+
+Example Usage: `"ports": [ "EDuke32", "Raze" ]`
+
+## `rendmodes` - Compatible Renderers
+**Optional**, *string, string[]*
 
 Expects either a single string, or an array of strings. Each string represents one supported renderer. If omitted, all modes are implicitly assumed to be supported.
 
-If your mod requires a certain renderer to be used, then you can specify them using this token. For example, a HRP+Model pack should boot into polymost/polymer, and conversely, some maps may only look correct in classic mode.
+If your addon requires a certain renderer to be used, then you can specify them using this token. For example, a HRP+Model pack should boot into polymost/polymer, and conversely, some maps may only look correct in classic mode.
 
 If the user currently has an incompatible rendermode selected, the game will automatically switch to the lowest supported mode after reboot (e.g. if "Classic" is not supported, the game switches to the "Polymost" renderer if available).
 
@@ -219,8 +248,8 @@ OpenGL stands for either "polymost" or "polymer".
 
 Example Usage: `"rendmodes": [ "classic", "polymost" ]`
 
-### `startmap` - Map File to Launch after Reboot
-**Optional**
+## `startmap` - Map File to Launch after Reboot
+**Optional**, *object*
 
 Expects a single object, which either specifies the relative path to a map file as a string, or integers pointing to a specific map slot. Can load both usermaps as well as levels defined in a specific episode slot.
 
