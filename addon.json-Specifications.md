@@ -169,8 +169,25 @@ Expects a single string, which describes the relative path of the RTS wad file t
 Example usage: `"RTS": "path/to/game.rts"`
 
 ## `INI` - INI File Path
+**Optional**, *string*, **Blood only**
+
+Specifies `.INI` file that will be loaded instead of the default `BLOOD.INI`.
+
+Example Usage: `"INI": "DW.INI"`
 
 ## `RFF` - RFF File Path
+**Optional**, *string*, **Blood only**
+
+Specifies `.RFF` file that will be loaded instead of the default `BLOOD.RFF`.
+
+Example Usage: `"RFF": "ADDON.RFF"`
+
+## `SND` - RFF File Path
+**Optional**, *string*, **Blood only**
+
+Specifies `.RFF` file that will be loaded instead of the default `SOUNDS.RFF`.
+
+Example Usage: `"SND": "NEWSND.RFF"`
 
 ## `dependencies` - Addon Dependencies
 **Optional**, *object, object[]*
@@ -185,7 +202,7 @@ Note that version strings are compared per segment, until a difference in value 
 
 Example Usage: `"dependencies": [ {"id": "dukevaca" }, {"id": "vacaplus", "version": ">=1.2.2" } ]`
 
-IDs of the official addons:
+#### IDs of the official addons:
 
 - **dukevaca** Duke Nukem: Life's a Beach
 - **dukenw** Duke Nukem: Nuclear Winter
