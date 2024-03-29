@@ -1,1 +1,1 @@
-Welcome to the BuildLauncher wiki!
+[addon.json Specifications](https://github.com/fgsfds/BuildLauncher/wiki/addon.json-Specifications)
