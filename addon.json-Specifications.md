@@ -84,15 +84,19 @@ Example usage: `"game": ["nam", "ww2gi"]`
 ## `gamecrc` - Extended Game Dependency
 **Optional**, *string, int, object[]*
 
-Takes either a hex string, an integer, or an array of hex strings or integers as value. Each value is the CRC32 checksum of the GRP that must be found in the dependency chain of the currently selected game package. Like the "game" token, this token restricts which game types the addon will show up for. If at least one CRC matches for at least one GRP in the dependency chain, the addon will appear in the menu.
+Takes either a hex string starting with 0x, a pre-defined string, an integer, or an array of hex strings or integers as value. Each value is the CRC32 checksum of the GRP that must be found in the dependency chain of the currently selected game package. Like the "game" token, this token restricts which game types the addon will show up for. If at least one CRC matches for at least one GRP in the dependency chain, the addon will appear in the menu.
 
 This value can be used to achieve more fine-grained exclusion where the "game" token does not suffice. This is useful if the game dependency should be based on a custom grpinfo file, or if a specific version of a game is targetted, such as "World Tour" for Duke3D.
 
-Example usage: `"gamecrc": "0x982AFE4A"`
+Example usage: `"gamecrc": "0x982AFE4A"`,  `"gamecrc": "dukewt"`
 
 Or alternatively, as a signed integer: `"gamecrc": -1742012854`
 
 It can also be an array of hex string or integer CRCs. If any is fulfilled, the addon will be shown: `"gamecrc": [ "0xdeadbeef", -1742012854 ],`
+
+#### Pre-defined strings: Duke Nukem 3D: 20th Anniversary World Tour
+
+- **dukewt** Duke Nukem: Life's a Beach
 
 ## `author` - Addon Author
 **Optional**, *string*
@@ -281,4 +285,4 @@ Example Usage: `"startmap": { "file": "path/to/file.map" }`
 or `"startmap": { "volume": 0, "level": 3 }`
 
 # Changelog
-**1.1** - Added `type`, `ports`, `RFF`, `SND`, `INI` tokens
+**1.1** - Added `type`, `ports`, `RFF`, `SND`, `INI` tokens and pre-defined strings for `gamecrc`
