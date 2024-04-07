@@ -94,9 +94,9 @@ Or alternatively, as a signed integer: `"gamecrc": -1742012854`
 
 It can also be an array of hex string or integer CRCs. If any is fulfilled, the addon will be shown: `"gamecrc": [ "0xdeadbeef", -1742012854 ],`
 
-#### Pre-defined strings: Duke Nukem 3D: 20th Anniversary World Tour
+#### Pre-defined strings:
 
-- **dukewt** Duke Nukem: Life's a Beach
+- **dukewt** Duke Nukem 3D: 20th Anniversary World Tour
 
 ## `author` - Addon Author
 **Optional**, *string*
