@@ -88,15 +88,11 @@ Takes either a hex string starting with 0x, a pre-defined string, an integer, or
 
 This value can be used to achieve more fine-grained exclusion where the "game" token does not suffice. This is useful if the game dependency should be based on a custom grpinfo file, or if a specific version of a game is targetted, such as "World Tour" for Duke3D.
 
-Example usage: `"gamecrc": "0x982AFE4A"`,  `"gamecrc": "dukewt"`
+Example usage: `"gamecrc": "0x982AFE4A"`
 
 Or alternatively, as a signed integer: `"gamecrc": -1742012854`
 
 It can also be an array of hex string or integer CRCs. If any is fulfilled, the addon will be shown: `"gamecrc": [ "0xdeadbeef", -1742012854 ],`
-
-#### Pre-defined strings:
-
-- **dukewt** Duke Nukem 3D: 20th Anniversary World Tour
 
 ## `author` - Addon Author
 **Optional**, *string*
@@ -214,6 +210,7 @@ Example Usage: `"dependencies": [ {"id": "dukevaca" }, {"id": "vacaplus", "versi
 - **dukenw** Duke Nukem: Nuclear Winter
 - **dukedc** Duke it out in D.C.
 - **dukezone** DukeZone 2
+- **dukwt** Duke Nukem 3D World Tour
 - **bloodcp** Blood: Cryptic Passage
 - **wangwd** Shadow Warrior: Wanton Destruction
 - **wangtd** Shadow Warrior: Twin Dragon
