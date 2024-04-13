@@ -282,4 +282,4 @@ Example Usage: `"startmap": { "file": "path/to/file.map" }`
 or `"startmap": { "volume": 0, "level": 3 }`
 
 # Changelog
-**1.1** - Added `type`, `ports`, `RFF`, `SND`, `INI` tokens and pre-defined strings for `gamecrc`
+**1.1** - Added `type`, `ports`, `RFF`, `SND`, `INI` tokens
