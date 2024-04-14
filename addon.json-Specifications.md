@@ -57,7 +57,7 @@ nam
 ww2gi
 fury
 blood
-  blood-10 (release)
+  blood-10  (release)
   blood-111 (plasma pak)
   blood-121 (ouwb)
 wang
