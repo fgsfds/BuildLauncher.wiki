@@ -278,7 +278,7 @@ eduke32cons
 customdude
 ```
 
-Example Usage: `"features": [ "duke13d", "eduke32cons" ]`
+Example Usage: `"features": "eduke32cons"`
 
 # Changelog
 **1.1a** - Added `type`, `ports`, `RFF`, `SND`, `INI` tokens
