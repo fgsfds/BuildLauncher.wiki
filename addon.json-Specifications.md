@@ -1,5 +1,5 @@
 
-# Addon Descriptor Specification v1.1
+# Addon Descriptor Specification v1.1b
 Based on [https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0](https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0)
 
 This page lists all available tokens for version 1.1 of the addon descriptor, as well as their meaning.
@@ -225,22 +225,6 @@ In case your mod is known to break or otherwise is incompatible with some known 
 
 Example Usage: `"incompatibles": {"id": "brutal-duke", "version": "<2.0" }`
 
-## `features` - Port's features required for the addon
-**Optional**, *string, string[]*
-
-Expects either a single string, or an array of strings. Each string represents a feature supported by the port. If omitted, defaults to `vanilla` value.
-
-Addons will not show up for the ports that don't support required feature.
-
-Accepted values are:
-
-```
-eduke32cons
-customdude
-```
-
-Example Usage: `"features": [ "duke13d", "eduke32cons" ]`
-
 ## `rendmodes` - Compatible Renderers
 **Optional**, *string, string[]*
 
@@ -274,5 +258,22 @@ Example Usage: `"startmap": { "file": "path/to/file.map" }`
 
 or `"startmap": { "volume": 0, "level": 3 }`
 
+## `features` - Port's features required for the addon
+**Optional**, *string, string[]*
+
+Expects either a single string, or an array of strings. Each string represents a feature supported by the port. If omitted, defaults to `vanilla` value.
+
+Addons will not show up for the ports that don't support required feature.
+
+Accepted values are:
+
+```
+eduke32cons
+customdude
+```
+
+Example Usage: `"features": [ "duke13d", "eduke32cons" ]`
+
 # Changelog
-**1.1** - Added `type`, `ports`, `RFF`, `SND`, `INI` tokens
+**1.1a** - Added `type`, `ports`, `RFF`, `SND`, `INI` tokens
+**1.1b** - Added `features`, token, removed `ports`
