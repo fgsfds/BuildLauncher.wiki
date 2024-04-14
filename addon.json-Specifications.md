@@ -11,18 +11,18 @@ New tokens may be added in future versions based on requirements and user feedba
 
 Type of the addon. Recognized values are: 
 ```
-TC
+tc
 map
 mod
 ```
 
-**TC** replaces main game files like the main CON for Duke 3D, INI for Blood etc. Only one TC can be loaded at the same time.
+**tc** replaces main game files like the main CON for Duke 3D, INI for Blood etc. Only one TC can be loaded at the same time.
 
 **Map** includes single map as well as optional resources and, upon loading, starts the map specified in `startmap`. Only one map can be loaded at the same time.
 
 **Mod** includes additional resources and scripts that don't replace main files. Multiple mods can be enabled simultaneously.
 
-Example usage: `"type": "TC"`
+Example usage: `"type": "tc"`
 
 ## `id` - Addon Identity
 **Mandatory**, *string*
@@ -225,28 +225,22 @@ In case your mod is known to break or otherwise is incompatible with some known 
 
 Example Usage: `"incompatibles": {"id": "brutal-duke", "version": "<2.0" }`
 
-## `ports` - Supported Ports
+## `features` - Port's features required for the addon
 **Optional**, *string, string[]*
 
-Expects either a single string, or an array of strings. Each string represents one supported port. If omitted, all ports are implicitly assumed to be supported.
+Expects either a single string, or an array of strings. Each string represents a feature supported by the port. If omitted, defaults to `vanilla` value.
 
-If your addon only works with the certain ports, then you can specify them using this token. Addons will not show up in the unsupported ports.
+Addons will not show up for the ports that don't support required feature.
 
 Accepted values are:
 
 ```
-EDuke32
-VoidSW
-RedNukem
-NBlood
-PCExhumed
-Raze
-BuildGDX
-NotBlood
-Fury
+duke13d
+eduke32cons
+customdude
 ```
 
-Example Usage: `"ports": [ "EDuke32", "Raze" ]`
+Example Usage: `"features": [ "duke13d", "eduke32cons" ]`
 
 ## `rendmodes` - Compatible Renderers
 **Optional**, *string, string[]*
