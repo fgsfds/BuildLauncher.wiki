@@ -1,4 +1,4 @@
-# Addon Descriptor Specification v1.1b
+# Addon Descriptor Specification v1.1c
 Based on [https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0](https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0)
 
 This page lists all available tokens for version 1.1 of the addon descriptor, as well as their meaning.
@@ -132,16 +132,16 @@ Animations are not supported, and the dimensions of the image are restricted to 
 
 Example usage: `"preview": "path/to/preview.png"`
 
-## `GRP` - Additional GRP/ZIP packages
+## `grp` - Additional GRP/ZIP packages
 **Optional**, *string, string[]*
 
 Accepts either a string or an array of strings as value. Defines a list of relative paths to GRP or ZIP archives contained within the package. These will be loaded together with the remaining addon content once the addon is activated.
 
-Example usage: `"GRP": "path/to/package.grp"`
+Example usage: `"grp": "path/to/package.grp"`
 
-or `"GRP": [ "package1.grp", "package2.zip" ]`
+or `"grp": [ "package1.grp", "package2.zip" ]`
 
-## `CON` - CON Script Path
+## `con` - CON Script Path
 **Optional**, *object, object[]*
 
 Accepts either a single object, or an array of objects as value. Within each object you specify the path to the CON script, as well as the type of the script. Paths must be relative from the addon package base folder.
@@ -153,11 +153,11 @@ There are currently two types of scripts:
 `"module"`: The specified CON script will be appended to the existing scripts, and will be loaded together. This is useful, for instance, to load scripts that define new level, episode and music slots, or new actors, but which otherwise preserve the behavior of the base game.
 Note that there is limited support for overriding existing CON definitions at this time. It is however possible to override level, music and episode definitions, for instance. More may be introduced later on in development.
 
-Example usage: `"CON": { "type": "main", "path": "path/to/game.con"}`
+Example usage: `"con": { "type": "main", "path": "path/to/game.con"}`
 
-or as a module: `"CON": [ { "type": "module", "path": "moduleA.con"}, { "type": "module", "path": "moduleB.con"} ]`
+or as a module: `"con": [ { "type": "module", "path": "moduleA.con"}, { "type": "module", "path": "moduleB.con"} ]`
 
-## `DEF` - DEF Script Path
+## `def` - DEF Script Path
 **Optional**, *object, object[]*
 
 Accepts either a single object, or an array of objects as value. Used exactly like the "CON" script token, but instead loads DEF files. Paths must be relative from the addon package.
@@ -168,37 +168,37 @@ Also supports two types of scripts:
 
 `"module"`: The specified DEF script will be appended to the existing scripts, and will be loaded together. Allows overriding of existing DEF commands as well.
 
-Example usage: `"DEF": { "type": "main", "path": "path/to/duke3d.def"}`
+Example usage: `"def": { "type": "main", "path": "path/to/duke3d.def"}`
 
-or as a module: `"DEF": [ { "type": "module", "path": "moduleA.def"}, { "type": "module", "path": "moduleB.def"} ]`
+or as a module: `"def": [ { "type": "module", "path": "moduleA.def"}, { "type": "module", "path": "moduleB.def"} ]`
 
-## `RTS` - RTS File Path
+## `rts` - RTS File Path
 **Optional**, *string*
 
 Expects a single string, which describes the relative path of the RTS wad file to load. RTS files contain the sounds used for the "Remote Ridicule" taunts, and are structured like WAD files from Doom.
 
-Example usage: `"RTS": "path/to/game.rts"`
+Example usage: `"rts": "path/to/game.rts"`
 
-## `INI` - INI File Path
+## `ini` - INI File Path
 **Optional**, *string*, **Blood only**
 
 Specifies `.INI` file that will be loaded instead of the default `BLOOD.INI`.
 
-Example Usage: `"INI": "DW.INI"`
+Example Usage: `"ini": "DW.INI"`
 
-## `RFF` - RFF File Path
+## `rff` - RFF File Path
 **Optional**, *string*, **Blood only**
 
 Specifies `.RFF` file that will be loaded instead of the default `BLOOD.RFF`.
 
-Example Usage: `"RFF": "ADDON.RFF"`
+Example Usage: `"rff": "ADDON.RFF"`
 
-## `SND` - RFF File Path
+## `snd` - RFF File Path
 **Optional**, *string*, **Blood only**
 
 Specifies `.RFF` file that will be loaded instead of the default `SOUNDS.RFF`.
 
-Example Usage: `"SND": "NEWSND.RFF"`
+Example Usage: `"snd": "NEWSND.RFF"`
 
 ## `dependencies` - Addon Dependencies
 **Optional**, *object, object[]*
