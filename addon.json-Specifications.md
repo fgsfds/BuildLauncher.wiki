@@ -35,6 +35,52 @@ To ensure that this value is as unique as possible, try to use a prefix that is 
 
 Example usage: `"id": "db64-exampleaddon"`
 
+## `game` - Game Dependency
+**Mandatory**, *string, string[]*
+
+Takes either a string, or an array of strings as value. Specifies the game in general or a specific version of the game for which this addon can be used. For instance, if the specified gametype is "duke3d", the addon will not appear in the menu if Ion Fury is currently running.
+
+If multiple strings are specified, the addon will show up for all of the specified games.
+
+Recognized values are:
+
+```
+all
+duke3d (includes every version of the game)
+  duke3d-13
+  duke3d-15
+  duke3d-wt
+nam
+ww2gi
+fury
+blood
+  blood-10
+  blood-121
+wang
+exhumed
+redneck
+redneckra
+witchaven
+witchaven2
+tekwar
+paladins
+```
+
+Example usage: `"game": ["nam", "ww2gi"]`
+
+## `gamecrc` - Extended Game Dependency
+**Optional**, *string, int, object[]*
+
+Takes either a hex string starting with 0x, an integer, or an array of hex strings or integers as value. Each value is the CRC32 checksum of the GRP that must be found in the dependency chain of the currently selected game package. Like the "game" token, this token restricts which game types the addon will show up for. If at least one CRC matches for at least one GRP in the dependency chain, the addon will appear in the menu.
+
+This value can be used to achieve more fine-grained exclusion where the "game" token does not suffice. This is useful if the game dependency should be based on a custom grpinfo file, or if a specific version of a game is targetted, such as "World Tour" for Duke3D.
+
+Example usage: `"gamecrc": "0x982AFE4A"`
+
+Or alternatively, as a signed integer: `"gamecrc": -1742012854`
+
+It can also be an array of hex string or integer CRCs. If any is fulfilled, the addon will be shown: `"gamecrc": [ "0xdeadbeef", -1742012854 ],`
+
 ## `title` - Addon Title
 **Optional**, *string*
 
@@ -53,46 +99,6 @@ While this token is optional, it is still recommended to specify a version for e
 
 Example Usage: `"version": "3.14-RC2"`
 Other examples: `{ "1.0", "2.0.0.0", "3.4-alpha", "0.1.20" }`
-
-## `game` - Game Dependency
-**Optional**, *string, string[]*
-
-Takes either a string, or an array of strings as value. Specifies the type of game for which this addon can be used. For instance, if the specified gametype is "duke3d", the addon will not appear in the menu if Ion Fury is currently running.
-
-If multiple strings are specified, the addon will show up for all of the specified games. If this token is omitted, the addon will show up for any game.
-
-Recognized values are:
-
-```
-duke3d
-nam
-ww2gi
-fury
-blood
-wang
-exhumed
-redneck
-redneckra
-witchaven
-witchaven2
-tekwar
-paladins
-```
-
-Example usage: `"game": ["nam", "ww2gi"]`
-
-## `gamecrc` - Extended Game Dependency
-**Optional**, *string, int, object[]*
-
-Takes either a hex string starting with 0x, a pre-defined string, an integer, or an array of hex strings or integers as value. Each value is the CRC32 checksum of the GRP that must be found in the dependency chain of the currently selected game package. Like the "game" token, this token restricts which game types the addon will show up for. If at least one CRC matches for at least one GRP in the dependency chain, the addon will appear in the menu.
-
-This value can be used to achieve more fine-grained exclusion where the "game" token does not suffice. This is useful if the game dependency should be based on a custom grpinfo file, or if a specific version of a game is targetted, such as "World Tour" for Duke3D.
-
-Example usage: `"gamecrc": "0x982AFE4A"`
-
-Or alternatively, as a signed integer: `"gamecrc": -1742012854`
-
-It can also be an array of hex string or integer CRCs. If any is fulfilled, the addon will be shown: `"gamecrc": [ "0xdeadbeef", -1742012854 ],`
 
 ## `author` - Addon Author
 **Optional**, *string*
@@ -210,7 +216,7 @@ Example Usage: `"dependencies": [ {"id": "dukevaca" }, {"id": "vacaplus", "versi
 - **dukenw** Duke Nukem: Nuclear Winter
 - **dukedc** Duke it out in D.C.
 - **dukezone** DukeZone 2
-- **dukwt** Duke Nukem 3D World Tour
+- **dukeawo** Duke Nukem 3D Alien World Order Campaign
 - **bloodcp** Blood: Cryptic Passage
 - **wangwd** Shadow Warrior: Wanton Destruction
 - **wangtd** Shadow Warrior: Twin Dragon
