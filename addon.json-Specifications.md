@@ -235,7 +235,6 @@ Addons will not show up for the ports that don't support required feature.
 Accepted values are:
 
 ```
-duke13d
 eduke32cons
 customdude
 ```
