@@ -1,10 +1,13 @@
-
 # Addon Descriptor Specification v1.1b
 Based on [https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0](https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0)
 
 This page lists all available tokens for version 1.1 of the addon descriptor, as well as their meaning.
 
 New tokens may be added in future versions based on requirements and user feedback.
+
+The specifications were extended to support every Build Engine game and port.
+
+Json itself is port-agnostic and only specifies games, their versions and features that the port should support to launch the addon without specifying the ports themselves. 
 
 ## `type` - Addon Type
 **Mandatory**, *string*
