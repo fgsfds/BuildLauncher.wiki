@@ -7,7 +7,7 @@ New tokens may be added in future versions based on requirements and user feedba
 
 The specifications were extended to support every Build Engine game and port.
 
-Json itself is port-agnostic and only specifies games, their versions and features that the port should support to launch the addon without specifying ports names. 
+Json itself is port-agnostic and only specifies games, their versions and features that the port should support to launch the addon without specifying ports names. It's up to the port to decide if it meets the prerequisites.
 
 ## `type` - Addon Type
 **Mandatory**, *string*
