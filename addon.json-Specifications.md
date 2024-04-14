@@ -50,15 +50,16 @@ Recognized values are:
 ```
 all
 duke3d (includes every version of the game)
-  duke3d-13
-  duke3d-15
-  duke3d-wt
+  duke3d-13 (release)
+  duke3d-15 (atomic)
+  duke3d-wt (world tour)
 nam
 ww2gi
 fury
 blood
-  blood-10
-  blood-121
+  blood-10 (release)
+  blood-111 (plasma pak)
+  blood-121 (ouwb)
 wang
 exhumed
 redneck
