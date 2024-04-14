@@ -282,4 +282,4 @@ Example Usage: `"features": [ "duke13d", "eduke32cons" ]`
 
 # Changelog
 **1.1a** - Added `type`, `ports`, `RFF`, `SND`, `INI` tokens
-**1.1b** - Added `features`, token, removed `ports`
+**1.1b** - Added `features` token, extended `game` with different versions, removed `ports`
