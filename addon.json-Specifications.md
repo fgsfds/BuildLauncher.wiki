@@ -288,3 +288,5 @@ Example Usage: `"features": "eduke32cons"`
 **1.1a** - Added `type`, `ports`, `RFF`, `SND`, `INI` tokens
 
 **1.1b** - Added `features` token, extended `game` with different versions, removed `ports`
+
+**1.1c** - Made all tokens lowercase
