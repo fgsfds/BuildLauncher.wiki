@@ -282,6 +282,8 @@ eduke32_cons
 hightile
 models
 sloped_sprites
+tror
+wall_rotate_cstat
 customdude
 ```
 
