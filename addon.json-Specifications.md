@@ -273,7 +273,7 @@ or `"startmap": { "volume": 0, "level": 3 }`
 
 Expects either a single string, or an array of strings. Each string represents a feature supported by the port.
 
-Addons will not show up for the ports that don't support required feature.
+Addon will not show up for the ports that don't support required features.
 
 Accepted values are:
 
