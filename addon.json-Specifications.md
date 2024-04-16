@@ -278,7 +278,10 @@ Addons will not show up for the ports that don't support required feature.
 Accepted values are:
 
 ```
-eduke32cons
+eduke32_cons
+hightile
+models
+sloped_sprites
 customdude
 ```
 
