@@ -295,3 +295,16 @@ Example Usage: `"features": "eduke32cons"`
 **1.1b** - Added `features` token, extended `game` with different versions, removed `ports`
 
 **1.1c** - Made all tokens lowercase
+
+# Proposed changes
+
+## `images` - Images
+**Optional**, *object[], object*
+
+Replaces `preview`
+
+Expects object or array of objects. Each object contains the type of the image and path to the file.
+
+Images with the `preview` type replaces the current `preview` token. Other types can be used by other ports/launchers or not used at all.
+
+Example usage: `"images": [ { "preview": "path/to/preview.png" }, { "grid": "path/to/grid.jpg" } ]`
