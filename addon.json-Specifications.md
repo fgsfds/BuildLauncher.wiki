@@ -1,4 +1,4 @@
-# Addon Descriptor Specification v1.1c
+# Addon Descriptor Specification v1.1d
 Based on [https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0](https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0)
 
 This page lists all available tokens for version 1.1 of the addon descriptor, as well as their meaning.
@@ -49,13 +49,16 @@ Recognized values are:
 
 ```
 all
-duke3d (includes every version of the game)
+duke3d (works with any version of the game)
   duke3d-13 (release)
   duke3d-15 (atomic)
   duke3d-wt (world tour)
 nam
 ww2gi
 fury
+  fury-10
+  fury-20
+  fury-as
 blood
   blood-10  (release)
   blood-111 (plasma pak)
@@ -278,13 +281,13 @@ Addon will not show up for the ports that don't support required features.
 Accepted values are:
 
 ```
-eduke32_cons
+eduke32_cons (general term for eduke32's cons extensions)
 hightile
 models
 sloped_sprites
 tror
 wall_rotate_cstat
-customdude
+modern_features (http://cruo.bloodgame.ru/xxsystem/)
 ```
 
 Example Usage: `"features": "eduke32cons"`
@@ -295,6 +298,8 @@ Example Usage: `"features": "eduke32cons"`
 **1.1b** - Added `features` token, extended `game` with different versions, removed `ports`
 
 **1.1c** - Made all tokens lowercase
+
+**1.1d** - Additional games and features, proposed changes
 
 # Proposed changes
 
