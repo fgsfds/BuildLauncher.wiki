@@ -10,6 +10,8 @@ The specifications were extended to support every Build Engine game and port.
 
 Json itself is port-agnostic and only specifies games, their versions and features that the port should support to launch the addon without specifying ports names. It's up to the port to decide if it meets the prerequisites.
 
+Token values are case-insensitive (e.g. duke3d = Duke3D)
+
 ## `type` - Addon Type
 **Required**, *string*
 
@@ -50,15 +52,15 @@ Specifies the game in general or a specific version of the game for which this a
 
 `crc` Takes either a hex string starting with 0x, an integer, or an array of hex strings or integers as value. Each value is the CRC32 checksum of the GRP that must be found in the dependency chain of the currently selected game package. Like the "game" token, this token restricts which game types the addon will show up for. If at least one CRC matches for at least one GRP in the dependency chain, the addon will appear in the menu.
 
-This value can be used to achieve more fine-grained exclusion where the "game" token does not suffice. This is useful if the game dependency should be based on a custom grpinfo file, or if a specific version of a game is targetted, such as "World Tour" for Duke3D.
+This value can be used to achieve more fine-grained exclusion where the "game" token does not suffice. This is useful if the game dependency should be based on a custom grpinfo file, or if a specific version of a game is targeted, such as "World Tour" for Duke3D.
 
 Recognized values:
 ```
 all
 duke3d (works with any version of the game)
-  duke3d_13d (release)
+  duke3d_13d    (release)
   duke3d_atomic (atomic)
-  duke3d_wt (world tour)
+  duke3d_wt     (world tour)
 duke64
 nam
 ww2gi
@@ -67,9 +69,9 @@ fury
   fury-20
   fury-as
 blood
-  blood-10  (release)
-  blood-111 (plasma pak)
-  blood-121 (ouwb)
+  blood-10   (release)
+  blood-111  (plasma pak)
+  blood-121  (ouwb)
 shadowwarrior
 exhumed
 redneck
@@ -185,7 +187,7 @@ Example Usage: `"rff_sound": "NEWSND.RFF"`
 ## `dependencies` - Addon Dependencies
 **Optional**, *object*
 
-Expects array of `addon` objects, and/or a single `features` array.
+Expects array of `addon` objects, `features` array or both.
 
 Each `addon` object contains at least the identity ("id") of the required addon, and optionally also a version dependency.
 
@@ -195,8 +197,7 @@ Version dependencies accept the following strings as prefix ">=", "<=", "==", ">
 
 Note that version strings are compared per segment, until a difference in value is detected. Characters after the dash are compared using lexical order.
 
-`features` array contains a list of features that the port needs to support in order to fun the addon.
-
+`features` array contains a list of features that the port needs to support in order to run the addon.
 
 #### IDs of the official addons:
 
@@ -209,6 +210,7 @@ Note that version strings are compared per segment, until a difference in value 
 - **route66** Redneck Rampage: Route 66
 
 #### Supported features
+
 - EDuke32_CON
 - Hightile
 - Models
@@ -238,7 +240,7 @@ Example Usage:
 ## `incompatibles` - Incompatible Addons
 **Optional**, *object*
 
-Expects either an array of `addons` objects. Uses the same format as dependencies, except for `features` token, and prevents activating the selected addon with any of the ones listed within this token.
+Expects an array of `addons` objects. Uses the same format as dependencies, except for `features` token, and prevents activating the selected addon with any of the ones listed within this token.
 
 In case your mod is known to break or otherwise is incompatible with some known addons, you may list said incompatible addons using this token, to prevent users from launching them together.
 
