@@ -1,5 +1,5 @@
 
-# Addon Descriptor Specification v1.0f
+# Addon Descriptor Specification v1.0e
 Based on [https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0](https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0)
 
 This page lists all available tokens for version 1.0 of the addon descriptor, as well as their meaning.
@@ -11,6 +11,24 @@ The specifications were extended to support every Build Engine game and port.
 Json itself is port-agnostic and only specifies games, their versions and features that the port should support to launch the addon without specifying ports names. It's up to the port to decide if it meets the prerequisites.
 
 Token values are case-insensitive (e.g. duke3d = Duke3D)
+
+## `type` - Addon Type
+**Required**, *string*
+
+Type of the addon. Recognized values are: 
+```
+tc
+map
+mod
+```
+
+**tc** replaces main game files like the main CON for Duke 3D, INI for Blood etc. Only one TC can be loaded at the same time.
+
+**map** includes single map as well as optional resources and, upon loading, starts the map specified in `startmap`. Only one map can be loaded at the same time.
+
+**mod** includes additional resources and scripts that don't replace main files. Multiple mods can be enabled simultaneously.
+
+Example usage: `"type": "tc"`
 
 ## `id` - Addon Identity
 **Required**, *string*
@@ -261,5 +279,3 @@ or `"startmap": { "volume": 0, "level": 3 }`
 **1.0d** - Additional games and features, proposed changes
 
 **1.0e** - Updated to the specs currently used by the BuildLauncher
-
-**1.0f** - Removed 'type' token
