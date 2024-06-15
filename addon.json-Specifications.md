@@ -217,8 +217,8 @@ Note that version strings are compared per segment, until a difference in value 
 - Sloped_Sprites
 - TROR
 - Wall_Rotate_Cstat
-- DynamicLighting,
-- CustomDude
+- Dynamic_Lighting,
+- Modern_Types
 
 Example Usage: 
 ```
