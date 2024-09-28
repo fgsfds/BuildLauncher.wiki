@@ -1,5 +1,5 @@
 
-# Addon Descriptor Specification v1.0e
+# Addon Descriptor Specification v1.0f
 Based on [https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0](https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0)
 
 This page lists all available tokens for version 1.0 of the addon descriptor, as well as their meaning.
@@ -65,13 +65,13 @@ duke64
 nam
 ww2gi
 fury
-  fury-10
-  fury-20
-  fury-as
+  fury_10
+  fury_20
+  fury_as  (aftershock)
 blood
-  blood-10   (release)
-  blood-111  (plasma pak)
-  blood-121  (ouwb)
+  blood_10   (release)
+  blood_111  (plasma pak)
+  blood_121  (ouwb)
 shadowwarrior
 exhumed
 redneck
@@ -279,3 +279,5 @@ or `"startmap": { "volume": 0, "level": 3 }`
 **1.0d** - Additional games and features, proposed changes
 
 **1.0e** - Updated to the specs currently used by the BuildLauncher
+
+**1.0f** - Replaced `-` with `_` in game versions enums
