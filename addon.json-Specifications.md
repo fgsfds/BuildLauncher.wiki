@@ -1,5 +1,4 @@
-
-# Addon Descriptor Specification v1.0f
+# Addon Descriptor Specification v1.0g
 Based on [https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0](https://lerppu.net/db64/#Addon-Descriptor-Specification-v1-0)
 
 This page lists all available tokens for version 1.0 of the addon descriptor, as well as their meaning.
@@ -80,6 +79,7 @@ witchaven
 witchaven2
 tekwar
 paladins
+standalone
 ```
 
 Example usage: 
@@ -269,6 +269,19 @@ Example Usage: `"startmap": { "file": "path/to/file.map" }`
 
 or `"startmap": { "volume": 0, "level": 3 }`
 
+## `executables` - Executables that come with the addon
+**Optional**, *object*
+
+Expects a single object, contains two key-value pairs, where key is the name of the OS (Windows and Linux values are allowed) and value is the name of the executable for that OS.
+
+Example Usage: 
+```
+"executables": {
+    "Windows": "eduke32.exe",
+    "Linux": "eduke32"
+    }
+```
+
 # Changelog
 **1.0a** - Added `type`, `ports`, `RFF`, `SND`, `INI` tokens
 
@@ -281,3 +294,5 @@ or `"startmap": { "volume": 0, "level": 3 }`
 **1.0e** - Updated to the specs currently used by the BuildLauncher
 
 **1.0f** - Replaced `-` with `_` in game versions enums
+
+**1.0g** - Added `executables` token
