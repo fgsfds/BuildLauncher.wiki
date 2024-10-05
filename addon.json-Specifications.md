@@ -272,7 +272,7 @@ or `"startmap": { "volume": 0, "level": 3 }`
 ## `executables` - Executables that come with the addon
 **Optional**, *object*
 
-Expects a single object, contains two key-value pairs, where key is the name of the OS (Windows and Linux values are allowed) and value is the name of the executable for that OS.
+Expects a single object containing two key-value pairs, where the key is the name of the OS (Windows and Linux values are allowed) and the value is the name of the executable for that OS.
 
 Example Usage: 
 ```
