@@ -71,8 +71,8 @@ blood
   blood_10   (release)
   blood_111  (plasma pak)
   blood_121  (ouwb)
-shadowwarrior
-exhumed
+wang
+slave
 redneck
 ridesagain
 witchaven
@@ -296,3 +296,5 @@ Example Usage:
 **1.0f** - Replaced `-` with `_` in game versions enums
 
 **1.0g** - Added `executables` token
+
+**1.0h** - Renamed shadowwarrior -> wang, exhumed -> slave
