@@ -219,6 +219,7 @@ Note that version strings are compared per segment, until a difference in value 
 - Wall_Rotate_Cstat
 - Dynamic_Lighting,
 - Modern_Types
+- SndInfo
 
 Example Usage: 
 ```
@@ -297,4 +298,4 @@ Example Usage:
 
 **1.0g** - Added `executables` token
 
-**1.0h** - Renamed shadowwarrior -> wang, exhumed -> slave
+**1.0h** - Renamed shadowwarrior -> wang, exhumed -> slave, added SndInfo feature
