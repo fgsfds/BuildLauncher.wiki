@@ -1,7 +1,7 @@
 ### Where do downloads come from?
 
-- Source ports and third-party tools are downloaded directly from their official GitHub repositories or from the authors’ self-hosted release servers.
-- Addons are hosted on the private MinIO server and are distributed only from there.
+- Source ports and third-party tools are downloaded directly from repositories controlled by the original project authors, typically hosted on GitHub or on the authors’ self-hosted release servers.
+- Addons are hosted on a private MinIO server and are distributed exclusively from there.
 
 ### How is file integrity verified and what trust assumptions are made?
 
@@ -10,7 +10,7 @@
 - MinIO storage is trusted to deliver files without modification, but integrity checks ensure tampering is detected.
 
 - Third-party tools are downloaded only from official release pages of the project.
-- 3rd-party GitHub repositories are trusted only to the extent that the project authors control their release process. A compromised upstream project can still distribute malicious code.
+- Third-party GitHub repositories are trusted only to the extent that the project authors control their release process. A compromised upstream project can still distribute malicious code.
 - When available, release checksums or GitHub release signatures are verified.
 
 ### Do the app or third-party tools require administrator privileges?
