@@ -336,18 +336,18 @@ All five complete JSON examples were checked with the current manifest serialize
 
 **1.0i (2026-10-04)** - Reconciled documentation with the current code: required fields and case rules; game/feature/port enums; string-only, unenforced CRC metadata; `release_date`; `options`; nested executables and legacy mapping; package layout; separation of parser support and runtime limitations; complete examples.
 
-**1.0a** - Added `type`, `ports`, `RFF`, `SND`, `INI` tokens
-
-**1.0b** - Added `features` token, extended `game` with different versions, removed `ports`
-
-**1.0c** - Made all tokens lowercase
-
-**1.0d** - Additional games and features, proposed changes
-
-**1.0e** - Updated to the specs currently used by the BuildLauncher
-
-**1.0f** - Replaced `-` with `_` in game versions enums
+**1.0h** - Renamed shadowwarrior -> wang, exhumed -> slave, added SndInfo feature
 
 **1.0g** - Added `executables` token
 
-**1.0h** - Renamed shadowwarrior -> wang, exhumed -> slave, added SndInfo feature
+**1.0f** - Replaced `-` with `_` in game versions enums
+
+**1.0e** - Updated to the specs currently used by the BuildLauncher
+
+**1.0d** - Additional games and features, proposed changes
+
+**1.0c** - Made all tokens lowercase
+
+**1.0b** - Added `features` token, extended `game` with different versions, removed `ports`
+
+**1.0a** - Added `type`, `ports`, `RFF`, `SND`, `INI` tokens
